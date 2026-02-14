@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        
+        
+            <title>Módulo datetime de Python: Cómo manejar fechas en Python</title>
+        
+        <meta name="HandheldFriendly" content="True">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com/">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+        <link rel="stylesheet" as="style" onload="this.onload=null;this.rel='stylesheet'" href="index_archivos/css2.css">
+        
+
+        
+        
+    <link rel="stylesheet" as="style" onload="this.onload=null;this.rel='stylesheet'" href="index_archivos/prism.min.css">
+<noscript>
+  <link rel="stylesheet" href="https://cdn.freecodecamp.org/news-assets/prism/1.29.0/themes/prism.min.css">
+</noscript>
+<link rel="stylesheet" as="style" onload="this.onload=null;this.rel='stylesheet'" href="index_archivos/prism-unescaped-markup.min.css">
+<noscript>
+  <link rel="stylesheet" href="https://cdn.freecodecamp.org/news-assets/prism/1.29.0/plugins/unescaped-markup/prism-unescaped-markup.min.css">
+</noscript>
+
+<script type="text/javascript" async="" src="index_archivos/js_002"></script><script type="text/javascript" async="" src="index_archivos/analytics.js"></script><script type="text/javascript" async="" src="index_archivos/js"></script><script async="" src="index_archivos/gtm.js"></script><script defer="defer" src="index_archivos/prism-core.min.js"></script>
+<script defer="defer" src="index_archivos/prism-autoloader.min.js"></script>
+
+
+
+        
+        <link rel="stylesheet" as="style" onload="this.onload=null;this.rel='stylesheet'" href="index_archivos/global-d375bb0c2f.css">
+        <link rel="stylesheet" type="text/css" href="index_archivos/screen-c2818f76f6.css">
+        <link rel="stylesheet" type="text/css" href="index_archivos/search-bar-124f5f949c.css">
+
+        
+        <script defer="defer" src="index_archivos/algoliasearch.min.js"></script>
+        <script defer="defer" src="index_archivos/autocomplete.min.js"></script>
+
+        
+        <script defer="defer" src="index_archivos/dayjs.min.js"></script>
+        <script defer="defer" src="index_archivos/localizedFormat.min.js"></script>
+        <script defer="defer" src="index_archivos/relativeTime.min.js"></script>
+
+        
+        
+            <script defer="defer" src="index_archivos/es.min.js"></script>
+        
+
+        
+        <script>let client,index;document.addEventListener("DOMContentLoaded",()=>{client=algoliasearch("QMJYL5WYTI","89770b24481654192d7a5c402c6ad9a0"),index=client.initIndex("news-es")}),document.addEventListener("DOMContentLoaded",()=>{const e=window.screen.width,t=window.screen.height,n=e>=767&&t>=768?8:5,o=document.getElementById("search-form"),s=document.getElementById("search-input"),a=document.getElementById("dropdown-container");let d,i,c;s.addEventListener("input",e=>{d=e.target.value}),o.addEventListener("submit",e=>{e.preventDefault(),function(){if(i=document.getElementsByClassName("aa-cursor")[0],i&&d){const e=i.querySelector("a").href;window.location.assign(e)}else!i&&d&&c&&window.location.assign(`https://www.freecodecamp.org/espanol/news/search?query=${d}`)}()});const l=autocomplete("#search-input",{hint:!1,keyboardShortcuts:["s",191],openOnFocus:!0,appendTo:a,debug:!0},[{source:autocomplete.sources.hits(index,{hitsPerPage:n}),debounce:250,templates:{suggestion:e=>(c=!0,`\n            <a href="${e.url}">\n              <div class="algolia-result">\n                <span>${e._highlightResult.title.value}</span>\n              </div>\n            </a>\n          `),empty:()=>(c=!1,'\n            <div class="aa-suggestion footer-suggestion no-hits-footer">\n              <div class="algolia-result">\n                <span>\n                  No results found\n                </span>\n              </div>\n            </div>\n          '),footer:e=>{if(!e.isEmpty)return`\n              <div class="aa-suggestion footer-suggestion">\n                <a id="algolia-footer-selector" href="https://www.freecodecamp.org/espanol/news/search?query=${d}">\n                  <div class="algolia-result algolia-footer">\n                    Ver todos los resultados de ${d}\n                  </div>\n                </a>\n              </div>\n            `}}}]).on("autocomplete:selected",(e,t,n,o)=>{i=t?t.url:`https://www.freecodecamp.org/espanol/news/search?query=${d}`,"click"!==o.selectionMethod&&"tabKey"!==o.selectionMethod&&c&&window.location.assign(i)});document.addEventListener("click",e=>{e.target!==s&&l.autocomplete.close()})}),document.addEventListener("DOMContentLoaded",()=>{dayjs.extend(dayjs_plugin_localizedFormat),dayjs.extend(dayjs_plugin_relativeTime),dayjs.locale("es")});const isAuthenticated=document.cookie.split(";").some(e=>e.trim().startsWith("jwt_access_token=")),isDonor=document.cookie.split(";").some(e=>e.trim().startsWith("isDonor=true"));document.addEventListener("DOMContentLoaded",()=>{document.getElementById("toggle-button-nav").addEventListener("click",function(){const e=document.getElementById("menu-dropdown"),t=document.getElementById("toggle-button-nav");e.classList.toggle("display-menu"),t.ariaExpanded="true"==t.ariaExpanded?"false":"true"})});</script>
+
+        
+            <script src="index_archivos/f_002.txt" crossorigin="anonymous" async=""></script>
+        
+
+        
+        
+    
+        
+            <script>
+document.addEventListener('DOMContentLoaded', function() {
+    var sidebar = document.querySelector('.sidebar');
+    var isSideBarDisplayed = window.getComputedStyle(sidebar).display !== 'none';
+    function prepareAdSlot(elementId) {
+        // Get the element by ID
+        const targetElement = document.getElementById(elementId);
+
+        // Ensure the element exists before proceeding
+        if (!targetElement) {
+            console.error(`Element with ID ${elementId} not found`);
+            return;
+        }
+
+        const parentElement = targetElement.parentElement;
+        // Change the background color of the parent element
+
+        if (parentElement) {
+            console.log(elementId)
+
+            if (elementId === 'gam-ad-bottom' ) {
+                parentElement.style.backgroundColor = '#eeeef0';
+                if(getComputedStyle(parentElement).visibility === 'hidden') {
+                    parentElement.style.visibility = 'inherit'; 
+                }
+            }
+
+            // Get the sibling elements
+            const siblingElements = parentElement.children;
+
+            for (let i = 0; i < siblingElements.length; i++) {
+                const sibling = siblingElements[i];
+
+                // Skip the element itself
+                if (sibling === targetElement) continue;
+
+                // Log the sibling or perform any other action
+                console.log('Found sibling:', sibling);
+
+                // Check visibility
+                if(getComputedStyle(sibling).visibility === 'hidden') {
+                    sibling.style.visibility = 'inherit'; 
+                }
+
+                // Check if display is 'none', then change it to 'block'
+                if (getComputedStyle(sibling).display === 'none') {
+                    sibling.style.display = 'block'; 
+                }
+            }
+        } else {
+            console.warn('No parent element found');
+        }
+    }
+
+    
+    window.googletag = window.googletag || {cmd: []};
+    googletag.cmd.push(function() {
+
+        if(isSideBarDisplayed){
+            var sidebarHeight = sidebar.offsetHeight;
+            var adTextSideBarHeight = 0;
+            var sideBarAdContainert = 600 + 17;
+        
+            var styles = window.getComputedStyle(sidebar);
+            var avaiableSideAdSpace = sidebarHeight - adTextSideBarHeight - parseFloat(styles.paddingTop) - parseFloat(styles.paddingBottom);
+            var numSideElements = Math.floor(avaiableSideAdSpace / sideBarAdContainert);
+            for (var i = 0; i < numSideElements; i++) {
+                // container element
+                var containerElement = document.createElement('div');
+                containerElement.classList.add('ad-wrapper');
+
+                //text element
+                var textElement = document.createElement('div');
+                textElement.classList.add('ad-text');
+                textElement.innerText = localizedAdText;
+
+                // ad element
+                var adElement = document.createElement('div');
+                var sideAdElementId = 'side-gam-ad-' + i;
+                adElement.id = sideAdElementId;
+                adElement.classList.add('side-bar-ad-slot');
+
+                // finalize setup
+                containerElement.appendChild(textElement);
+                containerElement.appendChild(adElement);
+                sidebar.appendChild(containerElement);
+                googletag.defineSlot('/23075930536/post-side', [[292, 30], [240, 400], [300, 75], [216, 54], [250, 360], [300, 50], 'fluid', [300, 31], [120, 20], [300, 250], [120, 30], [180, 150], [200, 446], [168, 42], [200, 200], [160, 600], [120, 90], [125, 125], [240, 133], [120, 60], [1, 1], [120, 240], [220, 90], [216, 36], [250, 250], [168, 28], [234, 60], [120, 600], [300, 600], [88, 31], [300, 100]], sideAdElementId).addService(googletag.pubads());
+            }
+        }
+
+        // Define bottom ad
+        googletag.defineSlot('/23075930536/post-bottom', ['fluid'], 'gam-ad-bottom').addService(googletag.pubads());
+
+        // Enable lazy loading with default settings.
+        googletag.pubads().enableLazyLoad();
+
+        googletag.pubads().addEventListener("slotRequested", (event) => {
+            console.log(`Slot ${event.slot.getSlotElementId()} fetched`);
+        });
+
+        googletag.pubads().addEventListener("slotOnload", (event) => {
+            const elementId = event.slot.getSlotElementId();
+            prepareAdSlot(elementId);
+            console.log(`Slot ${event.slot.getSlotElementId()} rendered`);
+        });
+
+        googletag.pubads().enableSingleRequest();
+        googletag.enableServices();
+
+
+        // Trigger lazy loading
+        googletag.display('gam-ad-bottom');
+
+    });
+});
+</script>
+
+        
+    
+
+
+        
+            <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5D6RKKP');</script>
+
+        
+
+        
+        
+    
+        
+    
+
+
+        
+        
+        
+
+        
+        
+
+        <link rel="icon" href="https://cdn.freecodecamp.org/universal/favicons/favicon.ico" type="image/png">
+        
+        
+            <link rel="canonical" href="https://www.freecodecamp.org/espanol/news/modulo-datetime-de-python-como-manejar-fechas-en-python/">
+        
+        <meta name="referrer" content="no-referrer-when-downgrade">
+
+        
+
+        
+    <meta name="description" content="En esta guía rápida del módulo datetime de Python, aprenderás a analizar fechas, extraer información significativa de las mismas, manejar objetos timedelta y mucho más. Así que, sin más preámbulos, ¡comencemos a contar el tiempo con Python! La mayoría de los lenguajes de programación proporcionan bibliotecas para el manejo fácil">
+
+    
+    <meta property="og:site_name" content="freeCodeCamp.org">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Módulo datetime de Python: Cómo manejar fechas en Python">
+    
+        <meta property="og:description" content="En esta guía rápida del módulo datetime de Python, aprenderás a analizar fechas, extraer información significativa de las mismas, manejar objetos timedelta y mucho más. Así que, sin más preámbulos, ¡comencemos a contar el tiempo con Python! La mayoría de los lenguajes de programación proporcionan bibliotecas para el manejo fácil">
+    
+    <meta property="og:url" content="https://www.freecodecamp.org/espanol/news/modulo-datetime-de-python-como-manejar-fechas-en-python/">
+    <meta property="og:image" content="https://www.freecodecamp.org/espanol/news/content/images/2021/06/6022ad400a2838549dcc1f89.jpg">
+    <meta property="article:published_time" content="2021-07-05T13:00:00.000Z">
+    <meta property="article:modified_time" content="2021-07-05T13:00:00.000Z">
+    
+        <meta property="article:tag" content="Python">
+    
+    <meta property="article:publisher" content="https://www.facebook.com/freecodecamp">
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Módulo datetime de Python: Cómo manejar fechas en Python">
+    
+        <meta name="twitter:description" content="En esta guía rápida del módulo datetime de Python, aprenderás a analizar fechas, extraer información significativa de las mismas, manejar objetos timedelta y mucho más. Así que, sin más preámbulos, ¡comencemos a contar el tiempo con Python! La mayoría de los lenguajes de programación proporcionan bibliotecas para el manejo fácil">
+    
+    <meta name="twitter:url" content="https://www.freecodecamp.org/espanol/news/modulo-datetime-de-python-como-manejar-fechas-en-python/">
+    <meta name="twitter:image" content="https://www.freecodecamp.org/espanol/news/content/images/2021/06/6022ad400a2838549dcc1f89.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Santiago Toquica Yanguas">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Python">
+    <meta name="twitter:site" content="@freecodecampes">
+    
+        <meta name="twitter:creator" content="@ToqYang">
+    
+
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="853">
+
+
+        
+    <script type="application/ld+json">{
+	"@context": "https://schema.org",
+	"@type": "Article",
+	"publisher": {
+		"@type": "Organization",
+		"name": "freeCodeCamp.org",
+		"url": "https://www.freecodecamp.org/espanol/news/",
+		"logo": {
+			"@type": "ImageObject",
+			"url": "https://cdn.freecodecamp.org/platform/universal/fcc_primary.svg",
+			"width": 2100,
+			"height": 240
+		}
+	},
+	"image": {
+		"@type": "ImageObject",
+		"url": "https://www.freecodecamp.org/espanol/news/content/images/2021/06/6022ad400a2838549dcc1f89.jpg",
+		"width": 1280,
+		"height": 853
+	},
+	"url": "https://www.freecodecamp.org/espanol/news/modulo-datetime-de-python-como-manejar-fechas-en-python/",
+	"mainEntityOfPage": {
+		"@type": "WebPage",
+		"@id": "https://www.freecodecamp.org/espanol/news/"
+	},
+	"datePublished": "2021-07-05T13:00:00.000Z",
+	"dateModified": "2021-07-05T13:00:00.000Z",
+	"keywords": "Python",
+	"description": "En esta guía rápida del módulo datetime de Python, aprenderás a analizar fechas,\nextraer información significativa de las mismas, manejar objetos timedelta y\nmucho más.\n\nAsí que, sin más preámbulos, ¡comencemos a contar el tiempo con Python!\n\nLa mayoría de los lenguajes de programación proporcionan bibliotecas para el\nmanejo fácil de las fechas. Python ofrece el potente módulo datetime con sus\nnumerosas funciones y una lúcida documentación que facilita el análisis de las\nfechas.\n\nEste artículo e",
+	"headline": "Módulo datetime de Python: Cómo manejar fechas en Python",
+	"author": {
+		"@type": "Person",
+		"name": "Santiago Toquica Yanguas",
+		"url": "https://www.freecodecamp.org/espanol/news/author/toqyang/",
+		"sameAs": [
+			"https://x.com/ToqYang"
+		],
+		"image": {
+			"@type": "ImageObject",
+			"url": "https://www.freecodecamp.org/espanol/news/content/images/2020/12/DSC_0139-min-1-.jpg",
+			"width": 2000,
+			"height": 1329
+		}
+	}
+}</script>
+
+
+        <meta name="generator" content="Eleventy">
+        <link rel="alternate" type="application/rss+xml" title="freeCodeCamp.org" href="https://www.freecodecamp.org/espanol/news/rss/">
+
+        
+        
+
+        
+  <meta name="x-fcc-source" data-test-label="x-fcc-source" content="Ghost">
+
+    <meta http-equiv="origin-trial" content="AlK2UR5SkAlj8jjdEc9p3F3xuFYlF6LYjAML3EOqw1g26eCwWPjdmecULvBH5MVPoqKYrOfPhYVL71xAXI1IBQoAAAB8eyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="Amm8/NmvvQfhwCib6I7ZsmUxiSCfOxWxHayJwyU1r3gRIItzr7bNQid6O8ZYaE1GSQTa69WwhPC9flq/oYkRBwsAAACCeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="A9nrunKdU5m96PSN1XsSGr3qOP0lvPFUB2AiAylCDlN5DTl17uDFkpQuHj1AFtgWLxpLaiBZuhrtb2WOu7ofHwEAAACKeyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A93bovR+QVXNx2/38qDbmeYYf1wdte9EO37K9eMq3r+541qo0byhYU899BhPB7Cv9QqD7wIbR1B6OAc9kEfYCA4AAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A1S5fojrAunSDrFbD8OfGmFHdRFZymSM/1ss3G+NEttCLfHkXvlcF6LGLH8Mo5PakLO1sCASXU1/gQf6XGuTBgwAAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXRhZ3NlcnZpY2VzLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><script src="index_archivos/f.txt" async="" crossorigin="anonymous"></script><script async="" src="index_archivos/23075930536"></script><script async="" src="index_archivos/AGSKWxV4Ezx7lJMCQjvGO2eZvVb3eCgfehK0UmjqHMCCUdEe41m-GSpQnyo2ybBg"></script><script esp-signal="true" src="index_archivos/ob.js"></script><script esp-signal="true" src="index_archivos/encrypted-tag-g.js"></script><script esp-signal="true" src="index_archivos/publishertag.ids.js"></script><script esp-signal="true" src="index_archivos/sync.min.js"></script><script async="" src="index_archivos/AGSKWxUuQNL62VJSOPC5ZtdNt_Js_qLMYyTwQUiV4o2NDIlm30YJOJ0PLwEw9DU-"></script><script async="" src="index_archivos/AGSKWxUCZ6aXCVH7KXJALh-x_YcCOJEc8HE-Kj4bcIyJBWM6jPBwsoR_fq-8TgVc"></script></head>
+
+    
+        <body class="home-template">
+    
+
+    
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5D6RKKP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    
+
+        <div class="site-wrapper">
+            <nav class="site-nav nav-padding universal-nav">
+    <div class="site-nav-left">
+        
+<form id="search-form" data-test-label="search-bar">
+    <div role="search" class="searchbox__wrapper">
+        <label class="fcc_sr_only" for="search-input">
+            Buscar
+        </label>
+        <input type="search" placeholder="
+    Search our news articles, tutorials, and books
+" id="search-input" class="aa-input" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="algolia-autocomplete-listbox-0" style="" dir="auto"><pre aria-hidden="true" style="position: absolute; visibility: hidden; white-space: pre; font-family: &quot;Lato&quot;, sans-serif; font-size: 18px; font-style: normal; font-variant: normal; font-weight: 400; word-spacing: 0px; letter-spacing: normal; text-indent: 0px; text-rendering: optimizelegibility; text-transform: none;"></pre>
+        <button type="submit" class="ais-SearchBox-submit">
+            <svg class="ais-SearchBox-submitIcon" xmlns="https://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 40 40">
+    <path d="M26.804 29.01c-2.832 2.34-6.465 3.746-10.426 3.746C7.333 32.756 0 25.424 0 16.378 0 7.333 7.333 0 16.378 0c9.046 0 16.378 7.333 16.378 16.378 0 3.96-1.406 7.594-3.746 10.426l10.534 10.534c.607.607.61 1.59-.004 2.202-.61.61-1.597.61-2.202.004L26.804 29.01zm-10.426.627c7.323 0 13.26-5.936 13.26-13.26 0-7.32-5.937-13.257-13.26-13.257C9.056 3.12 3.12 9.056 3.12 16.378c0 7.323 5.936 13.26 13.258 13.26z"></path>
+</svg>
+
+            <span class="fcc_sr_only">Enviar tu consulta de búsqueda</span>
+        </button>
+        <div id="dropdown-container"><span class="algolia-autocomplete" style="position: absolute; z-index: 100; display: none; direction: ltr;"><span class="aa-dropdown-menu" style="display: block; left: 0px; right: auto;" role="listbox" id="algolia-autocomplete-listbox-0"><div class="aa-dataset-1"></div></span></span></div>
+    </div>
+</form>
+
+    </div>
+    <div class="site-nav-middle">
+        <a class="site-nav-logo" href="https://www.freecodecamp.org/espanol/news/" data-test-label="site-nav-logo"><img src="index_archivos/fcc_primary.svg" alt="freeCodeCamp.org"></a>
+    </div>
+    <div class="site-nav-right">
+        <div class="nav-group">
+            <button aria-expanded="false" class="exposed-button-nav" id="toggle-button-nav" data-test-label="header-menu-button">
+              <span class="sr-only">Menu</span>
+              <span class="menu-btn-text">Menu</span>
+            </button>
+            <ul id="menu-dropdown" class="nav-list" aria-labelledby="toggle-button-nav" data-test-label="header-menu">
+                <li><a class="nav-link nav-link-flex" id="nav-forum" rel="noopener noreferrer" href="https://forum.freecodecamp.org/c/espanol/522" target="_blank" data-test-label="forum-button">Foro</a></li>
+              <li><a class="nav-link nav-link-flex" id="nav-learn" rel="noopener noreferrer" href="https://www.freecodecamp.org/espanol/news/modulo-datetime-de-python-como-manejar-fechas-en-python/nav.learn" target="_blank" data-test-label="learn-button">Curriculum</a></li>
+            </ul>
+            <a class="toggle-button-nav" id="nav-donate" rel="noopener noreferrer" href="https://www.freecodecamp.org/espanol/donate/" target="_blank" data-test-label="donate-button">Donar</a>
+        </div>
+
+    </div>
+</nav>
+
+
+            
+            <a class="banner" id="banner" data-test-label="banner" rel="noopener noreferrer" target="_blank" href="https://www.freecodecamp.org/espanol" text-variation="default">
+    <p id="banner-text">Aprender a codificar — <span>gratis 3,000-horas currículo</span></p>
+</a>
+
+
+    
+    <script>document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("banner"),t=document.getElementById("banner-text");if(isAuthenticated){t.innerHTML=isDonor?"Gracias por apoyar a freeCodeCamp a través de <span>tus donaciones</span>.":"Apoya nuestra organización y misión. <span> Dona a freeCodeCamp.org </span>.",e.href=isDonor?"https://www.freecodecamp.org/espanol/news/how-to-donate-to-free-code-camp/":"https://www.freecodecamp.org/espanol/donate";const a=isDonor?"donor":"authenticated";e.setAttribute("text-variation",a)}else t.innerHTML="Aprender a codificar — <span>gratis 3,000-horas currículo</span>",e.href="https://www.freecodecamp.org/espanol",e.setAttribute("text-variation","default")});</script>
+
+
+            <div id="error-message"></div>
+
+            
+    <main id="site-main" class="post-template site-main outer">
+        <div class="inner ad-layout">
+            <article class="post-full post">
+                <header class="post-full-header">
+                    <section class="post-full-meta">
+                        <time class="post-full-meta-date" data-test-label="post-full-meta-date" datetime="Mon Jul 05 2021 13:00:00 GMT+0000 (Coordinated Universal Time)">
+                            July 5, 2021
+                        </time>
+                        
+                            <span class="date-divider">/</span>
+                            <a dir="ltr" href="https://www.freecodecamp.org/espanol/news/tag/python/">
+                                #Python
+                            </a>
+                        
+                    </section>
+                    <h1 class="post-full-title" data-test-label="post-full-title">Módulo datetime de Python: Cómo manejar fechas en Python</h1>
+                </header>
+                
+                    <div class="post-full-author-header" data-test-label="author-header-no-bio">
+                        
+                            
+    
+    
+    
+
+    <section class="author-card" data-test-label="author-card">
+        
+            
+    <img srcset="index_archivos/DSC_0139-min-1-.jpg 60w" sizes="60px" src="index_archivos/DSC_0139-min-1-.jpg" class="author-profile-image" alt="Santiago Toquica Yanguas" width="2000" height="1329" onerror="this.style.display='none'" data-test-label="profile-image">
+  
+        
+
+        <section class="author-card-content author-card-content-no-bio">
+            <span class="author-card-name">
+                <a href="https://www.freecodecamp.org/espanol/news/author/toqyang/" data-test-label="profile-link">
+                    
+                        Santiago Toquica Yanguas
+                    
+                </a>
+            </span>
+            
+        </section>
+    </section>
+
+                        
+                    </div>
+                
+                <figure class="post-full-image">
+                    
+    <picture>
+      <source media="(max-width: 700px)" sizes="1px" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 1w">
+      <source media="(min-width: 701px)" sizes="(max-width: 800px) 400px, (max-width: 1170px) 700px, 1400px" srcset="index_archivos/6022ad400a2838549dcc1f89.jpg 300w, index_archivos/6022ad400a2838549dcc1f89_002.jpg 600w, index_archivos/6022ad400a2838549dcc1f89_004.jpg 1000w, index_archivos/6022ad400a2838549dcc1f89_003.jpg 2000w">
+      <img onerror="this.style.display='none'" src="index_archivos/6022ad400a2838549dcc1f89_003.jpg" alt="Módulo datetime de Python: Cómo manejar fechas en Python" ,="" width="1280" height="853" data-test-label="feature-image">
+    </picture>
+  
+                </figure>
+                <section class="post-full-content">
+                    <div class="post-and-sidebar">
+                        <section class="post-content " data-test-label="post-content">
+                            
+<p>En esta guía rápida del módulo <code>datetime</code> de Python, aprenderás a analizar fechas, extraer información significativa de las mismas, manejar objetos <code>timedelta</code> y mucho más.</p><p>Así que, sin más preámbulos, ¡comencemos a contar el tiempo con Python!</p><p>La
+ mayoría de los lenguajes de programación proporcionan bibliotecas para 
+el manejo fácil de las fechas. Python ofrece el potente módulo <code>datetime</code> con sus numerosas funciones y una lúcida documentación que facilita el análisis de las fechas.</p><p>Este
+ artículo enumera algunas de las funciones más importantes de este 
+módulo, cómo puede aplicarse en situaciones del mundo real y algunas 
+cosas difíciles que hay que tener en cuenta al utilizarlo.</p><h2 id="c-mo-convertir-marcas-de-tiempo-en-objetos-datetime-usando-strptime-">Cómo convertir marcas de tiempo en objetos <code>datetime</code> usando <code>strptime()</code></h2><p>Las fechas pueden darnos mucha información como el mes, el año, el día, el día de la semana y si es un día festivo o no. <code>strptime()</code> convierte una marca de tiempo en forma de cadena de texto en un objeto <code>datetime</code> que nos da muchas funcionalidades extra. Esta función espera una cadena de texto y el formato de la marca de tiempo.</p><figure class="kg-card kg-code-card"><pre><code>from datetime import datetime
+
+d = datetime.strptime("21-02-2021 18:46:00", "%d-%m-%Y %H:%M:%S")</code></pre><figcaption>Cadena de texto a objecto datetime</figcaption></figure><p>La cadena 21-02-2021 18:46:00 se convierte en un <code>datetime</code> adecuado utilizando el formato especificado. Algunas de las directivas más útiles son:</p><ul><li><code>%d</code> para el día del mes como un decimal relleno de ceros como 01, 02, 03.</li><li><code>%m</code> &nbsp;para el mes como un número decimal relleno de ceros.</li><li><code>%Y</code> para el año con el siglo como número decimal.<br><code>%H</code> para el reloj de 24 horas con un valor de hora relleno de cero.</li><li><code>%M</code> para los minutos con un valor de cero, y</li><li><code>%S</code> para los segundos rellenados con cero.</li></ul><p>Esta
+ colección de especificadores de formato es suficiente para empezar. 
+Para más opciones, puede consultar los documentos enlazados <a href="https://docs.python.org/es/3/library/datetime.html#strftime-strptime-behavior">aquí</a>.</p><h3 id="c-mo-obtener-el-valor-de-la-marca-de-tiempo-actual">Cómo obtener el valor de la marca de tiempo actual</h3><p>Supongamos
+ que quiere almacenar datos, en una base de datos con la marca de tiempo
+ actual como clave. Para obtener la marca de tiempo actual, sólo 
+necesitas 1 línea de código:</p><figure class="kg-card kg-code-card"><pre class="language-python" tabindex="0"><code class="language-python"><span class="token comment"># Obtener la marca de tiempo actual</span>
+
+<span class="token keyword">from</span> datetime <span class="token keyword">import</span> datetime
+<span class="token keyword">print</span><span class="token punctuation">(</span>datetime<span class="token punctuation">.</span>now<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre><figcaption>datetime</figcaption></figure><h3 id="c-mo-saber-qu-d-a-es">Cómo saber qué día es</h3><p>Digamos que necesitamos saber el día de la semana. Podemos utilizar la función <code>weekday()</code>
+ que devuelve un código numérico para el día de la semana, del cero al 
+seis, donde el cero representa el lunes, el uno el martes, y así 
+sucesivamente.</p><p>La salida podría utilizarse con una sentencia de 
+conmutación para convertir el código numérico en el nombre del día 
+requerido o podría utilizar una lista como esta:</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="index_archivos/image-169.webp" class="kg-image" alt="image-169" width="600" height="400" loading="lazy"><figcaption>Obtener la fecha de ahora</figcaption></figure><h3 id="c-mo-generar-una-lista-de-fechas-a-partir-de-una-fecha-dada">Cómo generar una lista de fechas a partir de una fecha dada</h3><p>Supongamos
+ que sabemos cuántas pizzas ha pedido la gente hasta hoy y nos interesa 
+predecir las ventas de pizzas para la semana siguiente.</p><p>Así que, 
+dada la fecha de hoy, necesitamos todas las fechas de la próxima semana 
+para nuestro análisis requerido. Pero no queremos preocuparnos por los 
+años bisiestos, los años del siglo, etc. Esta es una forma de hacerlo.</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="index_archivos/image-137.webp" class="kg-image" alt="image-137" width="600" height="400" loading="lazy"><figcaption>Generar fiestas</figcaption></figure><h3 id="c-mo-trabajar-con-objetos-timedelta">Cómo trabajar con objetos <code>timedelta</code></h3><p>Como su nombre lo indica, los objetos <code>timedelta</code>
+ representan un tiempo de duración entre dos fechas. Digamos que tenemos
+ dos fechas y necesitamos saber cuánto tiempo ha pasado entre ellas.</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="index_archivos/image-138.webp" class="kg-image" alt="image-138" width="600" height="400" loading="lazy"><figcaption>Imprimiendo objetos deltatime</figcaption></figure><p>Los objetos <code>timedelta</code>
+ requieren varios argumentos como días, segundos, microsegundos, 
+milisegundos, minutos, horas y semanas. Los valores por defecto para 
+todos son cero. Averigüemos la diferencia en horas entre 2 fechas.</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="index_archivos/image-139.webp" class="kg-image" alt="image-139" width="600" height="400" loading="lazy"><figcaption>Error</figcaption></figure><p>¿Qué ha fallado? <code>Timedelta</code>
+ no almacena nada internamente excepto los días, segundos y 
+microsegundos, así que tenemos que convertirlos como se muestra a 
+continuación:</p><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="index_archivos/image-141.webp" class="kg-image" alt="image-141" width="600" height="400" loading="lazy"><figcaption>Mirar objeto datetime</figcaption></figure><h3 id="c-mo-obtener-una-representaci-n-de-cadenas-de-fechas-a-partir-de-objetos-datetime-o-date-usando-strftime">Cómo obtener una representación de cadenas de fechas a partir de objetos <code>datetime</code> o Date usando <code>strftime</code></h3><figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption"><img src="index_archivos/image-170.webp" class="kg-image" alt="image-170" width="600" height="400" loading="lazy"><figcaption>Obtener fechas a partir de nuestro formato</figcaption></figure><p>Si, imprimimos el propio objeto <code>datetime</code>, la fecha se imprime en formato ISO. Usando <code>strftime</code>, pasamos una cadena de texto, para controlar la representación en cadena de la fecha.</p><h2 id="conclusi-n">Conclusión</h2><p>Si
+ has leído hasta aquí, felicidades - has aprendido a analizar las fechas
+ de acuerdo con un formato especificado, obtener el valor de la marca de
+ tiempo actual, obtener el día de la semana, obtener una lista de 
+fechas, utilizar objetos timedelta y obtener la fecha como una cadena de
+ texto de vuelta de los objetos. Vaya...</p><p>Se trata de una 
+recopilación basada en mis numerosas búsquedas en Internet y en la 
+interminable lectura de los documentos oficiales.</p><p>Gracias por 
+sacar tiempo de tu apretada agenda para leer esto. Espero que hayas 
+disfrutado leyéndolo tanto como a mí me ha gustado escribirlo. ¡Que te 
+diviertas analizando fechas en Python!</p><p>Traducido del artículo de <a href="https://www.freecodecamp.org/news/author/suchandra/"><strong>Suchandra Datta</strong></a> - <strong>Python's datetime Module – How to Handle Dates in Python</strong></p>
+
+                        </section>
+                        
+                            <div class="sidebar">
+                                
+                                    
+                                    <script>var localizedAdText = "ANUNCIO";</script>
+                                
+                            <div class="ad-wrapper"><div class="ad-text" style="visibility: inherit;">ANUNCIO</div><div id="side-gam-ad-0" class="side-bar-ad-slot" data-google-query-id="CM_V0JWTqZEDFT1QuAQdQAklhw"><div id="google_ads_iframe_/23075930536/post-side_0__container__" style="border: 0pt; display: inline-block; width: 300px; height: 250px;"><iframe frameborder="0" style="border: 0px; vertical-align: bottom;" src="index_archivos/container.htm" id="google_ads_iframe_/23075930536/post-side_0" title="3rd party ad content" name="" scrolling="no" marginwidth="0" marginheight="0" width="300" height="250" data-is-safeframe="true" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" aria-label="Advertisement" tabindex="0" data-google-container-id="1" data-load-complete="true"></iframe></div></div></div><div class="ad-wrapper"><div class="ad-text" style="visibility: inherit;">ANUNCIO</div><div id="side-gam-ad-1" class="side-bar-ad-slot" data-google-query-id="CNHV0JWTqZEDFT1QuAQdQAklhw"><div id="google_ads_iframe_/23075930536/post-side_1__container__" style="border: 0pt; display: inline-block; width: 300px; height: 250px;"><iframe frameborder="0" style="border: 0px; vertical-align: bottom;" src="index_archivos/container.htm" id="google_ads_iframe_/23075930536/post-side_1" title="3rd party ad content" name="" scrolling="no" marginwidth="0" marginheight="0" width="300" height="250" data-is-safeframe="true" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" aria-label="Advertisement" tabindex="0" data-google-container-id="2" data-load-complete="true"></iframe></div></div></div><div class="ad-wrapper"><div class="ad-text" style="visibility: inherit;">ANUNCIO</div><div id="side-gam-ad-2" class="side-bar-ad-slot" data-google-query-id="CNLV0JWTqZEDFT1QuAQdQAklhw"><div id="google_ads_iframe_/23075930536/post-side_2__container__" style="border: 0pt; display: inline-block; width: 300px; height: 250px;"><iframe frameborder="0" style="border: 0px; vertical-align: bottom;" src="index_archivos/container.htm" id="google_ads_iframe_/23075930536/post-side_2" title="3rd party ad content" name="" scrolling="no" marginwidth="0" marginheight="0" width="300" height="250" data-is-safeframe="true" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" aria-label="Advertisement" tabindex="0" data-google-container-id="3" data-load-complete="true"></iframe></div></div></div><div class="ad-wrapper"><div class="ad-text" style="visibility: inherit;">ANUNCIO</div><div id="side-gam-ad-3" class="side-bar-ad-slot" data-google-query-id="CNPV0JWTqZEDFT1QuAQdQAklhw"><div id="google_ads_iframe_/23075930536/post-side_3__container__" style="border: 0pt; display: inline-block; width: 300px; height: 250px;"><iframe frameborder="0" style="border: 0px; vertical-align: bottom;" src="index_archivos/container.htm" id="google_ads_iframe_/23075930536/post-side_3" title="3rd party ad content" name="" scrolling="no" marginwidth="0" marginheight="0" width="300" height="250" data-is-safeframe="true" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" aria-label="Advertisement" tabindex="0" data-google-container-id="4" data-load-complete="true"></iframe></div></div></div><div class="ad-wrapper"><div class="ad-text">ANUNCIO</div><div id="side-gam-ad-4" class="side-bar-ad-slot" data-google-query-id="CKS9zpWTqZEDFT1QuAQdQAklhw"><div id="google_ads_iframe_/23075930536/post-side_4__container__" style="border: 0pt; width: 292px; height: 0px;"></div></div></div><div class="ad-wrapper"><div class="ad-text" style="visibility: inherit;">ANUNCIO</div><div id="side-gam-ad-5" class="side-bar-ad-slot" data-google-query-id="CNXV0JWTqZEDFT1QuAQdQAklhw"><div id="google_ads_iframe_/23075930536/post-side_5__container__" style="border: 0pt; display: inline-block; width: 300px; height: 250px;"><iframe frameborder="0" style="border: 0px; vertical-align: bottom;" src="index_archivos/container.htm" id="google_ads_iframe_/23075930536/post-side_5" title="3rd party ad content" name="" scrolling="no" marginwidth="0" marginheight="0" width="300" height="250" data-is-safeframe="true" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" aria-label="Advertisement" tabindex="0" data-google-container-id="6" data-load-complete="true"></iframe></div></div></div><div class="ad-wrapper"><div class="ad-text">ANUNCIO</div><div id="side-gam-ad-6" class="side-bar-ad-slot"><div id="google_ads_iframe_/23075930536/post-side_6__container__" style="border: 0pt; display: inline-block;"></div></div></div><div class="ad-wrapper"><div class="ad-text">ANUNCIO</div><div id="side-gam-ad-7" class="side-bar-ad-slot" data-google-query-id="CKe9zpWTqZEDFT1QuAQdQAklhw"><div id="google_ads_iframe_/23075930536/post-side_7__container__" style="border: 0pt; width: 292px; height: 0px;"></div></div></div><div class="ad-wrapper"><div class="ad-text">ANUNCIO</div><div id="side-gam-ad-8" class="side-bar-ad-slot" data-google-query-id="CKi9zpWTqZEDFT1QuAQdQAklhw"><div id="google_ads_iframe_/23075930536/post-side_8__container__" style="border: 0pt; width: 292px; height: 0px;"></div></div></div><div class="ad-wrapper"><div class="ad-text">ANUNCIO</div><div id="side-gam-ad-9" class="side-bar-ad-slot" data-google-query-id="CKm9zpWTqZEDFT1QuAQdQAklhw"><div id="google_ads_iframe_/23075930536/post-side_9__container__" style="border: 0pt; width: 292px; height: 0px;"></div></div></div><div class="ad-wrapper"><div class="ad-text">ANUNCIO</div><div id="side-gam-ad-10" class="side-bar-ad-slot" data-google-query-id="CKq9zpWTqZEDFT1QuAQdQAklhw"><div id="google_ads_iframe_/23075930536/post-side_10__container__" style="border: 0pt; width: 292px; height: 0px;"></div></div></div><div class="ad-wrapper"><div class="ad-text">ANUNCIO</div><div id="side-gam-ad-11" class="side-bar-ad-slot" data-google-query-id="CKu9zpWTqZEDFT1QuAQdQAklhw"><div id="google_ads_iframe_/23075930536/post-side_11__container__" style="border: 0pt; width: 292px; height: 0px;"></div></div></div></div>
+                        
+                    </div>
+                    <hr>
+                    
+                        <div class="post-full-author-header" data-test-label="author-header-with-bio">
+                            
+                                
+    
+    
+    
+
+    <section class="author-card" data-test-label="author-card">
+        
+            
+    <img srcset="index_archivos/DSC_0139-min-1-.jpg 60w" sizes="60px" src="index_archivos/DSC_0139-min-1-.jpg" class="author-profile-image" alt="Santiago Toquica Yanguas" width="2000" height="1329" onerror="this.style.display='none'" loading="lazy" data-test-label="profile-image">
+  
+        
+
+        <section class="author-card-content ">
+            <span class="author-card-name">
+                <a href="https://www.freecodecamp.org/espanol/news/author/toqyang/" data-test-label="profile-link">
+                    
+                        Santiago Toquica Yanguas
+                    
+                </a>
+            </span>
+            
+                
+                    <p data-test-label="default-bio">
+                        Leer <a href="https://www.freecodecamp.org/espanol/news/author/toqyang/">más publicaciones</a>.
+                    </p>
+                
+            
+        </section>
+    </section>
+
+                            
+                        </div>
+                        <hr>
+                    
+
+                    
+                    
+                        
+    
+
+
+<p data-test-label="social-row-cta" class="social-row">
+    Si has llegado hasta aquí, muéstrale tu agradecimiento al autor. <button id="tweet-btn" class="cta-button" data-test-label="tweet-button" onclick="window.open(
+    'https://x.com/intent/post?text=Gracias%20%40ToqYang%20por%20escribir%20este%20%C3%BAtil%20art%C3%ADculo.%0A%0AM%C3%B3dulo%20datetime%20de%20Python%3A%20C%C3%B3mo%20manejar%20fechas%20en%20Python%0A%0Ahttps://www.freecodecamp.org/espanol/news/modulo-datetime-de-python-como-manejar-fechas-en-python/',
+    'share-twitter',
+    'width=550, height=235'
+  ); return false;">Gracias</button>
+</p>
+
+
+    
+    <script>document.addEventListener("DOMContentLoaded",()=>{const t=document.getElementById("tweet-btn"),e=window.location,o="M%C3%B3dulo%20datetime%20de%20Python%3A%20C%C3%B3mo%20manejar%20fechas%20en%20Python".replace(/&#39;/g,"%27"),n="",r="@ToqYang",i=Boolean("");let a;if(i&&(n||r)){const t={originalPostAuthor:"",currentPostAuthor:"Santiago Toquica Yanguas"};a=encodeURIComponent(`Gracias ${n||t.originalPostAuthor} por escribir este útil artículo y ${r||t.currentPostAuthor} por traducirlo.`)}else!i&&r&&(a=encodeURIComponent(`Gracias ${r} por escribir este útil artículo.`));const c=`window.open(\n    '${a?`https://x.com/intent/post?text=${a}%0A%0A${o}%0A%0A${e}`:`https://x.com/intent/post?text=${o}%0A%0A${e}`}',\n    'share-twitter',\n    'width=550, height=235'\n  ); return false;`;t.setAttribute("onclick",c)});</script>
+
+
+                        
+
+<div class="learn-cta-row" data-test-label="learn-cta-row">
+    <p>
+        Aprende a codificar de forma gratuita. El plan de estudios de 
+código abierto de freeCodeCamp ha ayudado a más de 40,000 personas a 
+obtener trabajos como desarrolladores. <a href="https://www.freecodecamp.org/espanol/learn/" class="cta-button" id="learn-to-code-cta" rel="noopener noreferrer" target="_blank">Empezar</a>
+    </p>
+</div>
+
+                    
+                </section>
+                
+                    <div class="banner-ad-bottom">
+                        
+                            
+
+<div class="ad-text" data-test-label="ad-text">ANUNCIO</div>
+<div style="display: block; height: auto" id="gam-ad-bottom" data-google-query-id="CKy9zpWTqZEDFT1QuAQdQAklhw">
+<div id="google_ads_iframe_/23075930536/post-bottom_0__container__" style="border: 0pt;"></div></div>
+
+                        
+                    </div>
+                
+            </article>
+        </div>
+    </main>
+
+
+            
+
+
+<footer class="site-footer">
+    <div class="footer-top">
+        <div class="footer-desc-col">
+            <p data-test-label="tax-exempt-status">freeCodeCamp es una 
+organización benéfica 501(c)(3) exenta de impuestos apoyada por donantes
+ (Número de Identificación Fiscal Federal De Los Estados Unidos: 
+82-0779546)</p>
+            <p data-test-label="mission-statement">Nuestra misión: 
+ayudar personas a aprender código de forma gratuita. Nosotros logramos 
+esto mediante la creación de miles de videos, artículos y lecciones 
+interactivas de programación, todo disponible gratuitamente para el 
+público. También tenemos más de mil grupos de estudio freeCodeCamp 
+alrededor el mundo.</p>
+            <p data-test-label="donation-initiatives">Las donaciones a freeCodeCamp van dirigidas a nuestras iniciativas educativas y ayudan a pagar servidores, servicios y personal.</p>
+            <p class="footer-donation" data-test-label="donate-text">
+                Puedes hacer <a href="https://www.freecodecamp.org/espanol/donate/" class="inline" rel="noopener noreferrer" target="_blank">una donación deducible de impuestos aquí</a>.
+            </p>
+        </div>
+        <div class="trending-guides" data-test-label="trending-guides">
+            <h2 id="trending-guides" class="col-header">Libros y manuales populares</h2>
+            <ul class="trending-guides-articles" aria-labelledby="trending-guides">
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/como-clonar-una-branch-en-git/" rel="noopener noreferrer" target="_blank">Git Clone
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/metodologia-agile/" rel="noopener noreferrer" target="_blank">Métodos Agile
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/python-if-name-main/" rel="noopener noreferrer" target="_blank">Python Main
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/javascript-callback-functions-what-are-callbacks-in-js-and-how-to-use-them/" rel="noopener noreferrer" target="_blank">Callback
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/curso-debounce-javascript-como-hacer-que-tu-js-espere/" rel="noopener noreferrer" target="_blank">Debounce
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/url-codificacion-como-utilizar-encodeuricomponent-javascript/" rel="noopener noreferrer" target="_blank">URL Encode
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/make-it-blink-html-tutorial-how-to-use-the-blink-tag-with-code-examples/" rel="noopener noreferrer" target="_blank">Blink HTML
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/tuplas-listas-python/" rel="noopener noreferrer" target="_blank">Python Tupla
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/como-agregar-elementos-a-un-arreglo/" rel="noopener noreferrer" target="_blank">JavaScript Push
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/java-list-tutorial-util-list-api-example/" rel="noopener noreferrer" target="_blank">Java List
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/diseno-ux-convertirse-en-un-disenador-de-experiencia-de-usuario/" rel="noopener noreferrer" target="_blank">UX
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/pensamiento-de-diseno-emprendedores-desarrolladores/" rel="noopener noreferrer" target="_blank">Proceso de Diseño
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/lista-de-numeros-primos-una-grafica-con-todos-los/" rel="noopener noreferrer" target="_blank">Números Primos
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/product-design-explicado-en-un-espanol-sencillo/" rel="noopener noreferrer" target="_blank">Diseño de Producto
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/what-is-digital-design-and-why-does-it-matter/" rel="noopener noreferrer" target="_blank">Digital Design
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/los-mejores-juegos-online-para-aprender-programar/" rel="noopener noreferrer" target="_blank">Juegos de Código
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/svm-machine-learning-tutorial-what-is-the-support-vector-machine-algorithm-explained-with-code-examples/" rel="noopener noreferrer" target="_blank">SVM
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/javascript-foreach-how-to-loop-through-an-array-in-js/" rel="noopener noreferrer" target="_blank">JavaScript forEach
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/google-bert-nlp-machine-learning-tutorial/" rel="noopener noreferrer" target="_blank">Google BERT
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/create-table-sql-server-con-ejemplo/" rel="noopener noreferrer" target="_blank">Create Table SQL
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/diseno-web-responsive-como-hacer-que-un-sitio-web-se-vea-bien-en-telefonos-y-tabletas/" rel="noopener noreferrer" target="_blank">Diseño Web Responsive
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/que-es-svg-explicacion-de-etiquetas-imagenes/" rel="noopener noreferrer" target="_blank">¿Qué es un archivo SVG?
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/pdf-password-remover-guide-how-to-remove-password-protection-from-a-pdf/" rel="noopener noreferrer" target="_blank">PDF Password Remover
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/que-es-un-archivo-pdf-como-lo-abres/" rel="noopener noreferrer" target="_blank">¿Qué es un Archivo PDF?
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/what-is-python-used-for-10-coding-uses-for-the-python-programming-language/" rel="noopener noreferrer" target="_blank">What Is Python?
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/que-is-tls-explicado-en-espanol-simple/" rel="noopener noreferrer" target="_blank">¿Qué es TLS?
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/que-es-una-red-lan-explicada-en-espanol/" rel="noopener noreferrer" target="_blank">¿Qué es una red LAN?
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/node-js-npm-tutorial/" rel="noopener noreferrer" target="_blank">¿Qué es npm?
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/espanol/news/rsync-ejemplos-opciones-y-copiar-archivos-atraves-ssh/" rel="noopener noreferrer" target="_blank">Ejemplos de RSync
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.freecodecamp.org/news/how-to-use-the-tree-based-algorithm-for-machine-learning/" rel="noopener noreferrer" target="_blank">Random Forest
+                    </a>
+                </li>
+            </ul>
+            <div class="spacer" style="padding: 15px 0;"></div>
+            <div>
+                <h2 id="mobile-app" class="col-header">
+                    App Móvil
+                </h2>
+                <div class="min-h-[1px] px-[15px] md:w-2/3 md:ml-[16.6%]">
+                    <ul aria-labelledby="mobile-app" class="mobile-app-container">
+                        <li>
+                            <a href="https://apps.apple.com/us/app/freecodecamp/id6446908151?itsct=apps_box_link&amp;itscg=30200" rel="noopener noreferrer" target="_blank">
+                                <img src="index_archivos/apple-store-badge.svg" lang="en" alt="Download on the App Store">
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://play.google.com/store/apps/details?id=org.freecodecamp" rel="noopener noreferrer" target="_blank">
+                                <img src="index_archivos/google-play-badge.svg" lang="en" alt="Get it on Google Play">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <h2 class="col-header" data-test-label="our-nonprofit">Nuestra Organización</h2>
+        <div class="our-nonprofit">
+
+            <a href="https://hashnode.com/" rel="noopener noreferrer" target="_blank" data-test-label="powered-by">
+                Publication powered by Hashnode
+            </a>
+            <a href="https://www.freecodecamp.org/espanol/news/acerca-de-freecodecamp-preguntas-frecuentes/" rel="noopener noreferrer" target="_blank" data-test-label="about">
+                Acerca de
+            </a>
+            <a href="https://www.linkedin.com/school/free-code-camp/people/" rel="noopener noreferrer" target="_blank" data-test-label="alumni">
+                Red de ex-Alumnos
+            </a>
+            <a href="https://github.com/freeCodeCamp/" rel="noopener noreferrer" target="_blank" data-test-label="open-source">
+                Código abierto
+            </a>
+            <a href="https://www.freecodecamp.org/news/shop/" rel="noopener noreferrer" target="_blank" data-test-label="shop">
+                Tienda
+            </a>
+            <a href="https://www.freecodecamp.org/espanol/news/preguntas-comunes-de-soporte-tecnico/" rel="noopener noreferrer" target="_blank" data-test-label="support">
+                Soporte
+            </a>
+            <a href="https://www.freecodecamp.org/news/sponsors/" rel="noopener noreferrer" target="_blank" data-test-label="sponsors">
+                Patrocinadores
+            </a>
+            <a href="https://www.freecodecamp.org/espanol/news/politica-de-honestidad-academica/" rel="noopener noreferrer" target="_blank" data-test-label="honesty">
+                Honestidad Académica
+            </a>
+            <a href="https://www.freecodecamp.org/espanol/news/codigo-de-conducta/" rel="noopener noreferrer" target="_blank" data-test-label="coc">
+                Código de Conducta
+            </a>
+            <a href="https://www.freecodecamp.org/news/privacy-policy/" rel="noopener noreferrer" target="_blank" data-test-label="privacy">
+                Política de privacidad
+            </a>
+            <a href="https://www.freecodecamp.org/news/terms-of-service/" rel="noopener noreferrer" target="_blank" data-test-label="tos">
+                Términos de servicio
+            </a>
+            <a href="https://www.freecodecamp.org/news/copyright-policy/" rel="noopener noreferrer" target="_blank" data-test-label="copyright">
+                Política de derechos de autor
+            </a>
+        </div>
+    </div>
+</footer>
+
+        </div>
+
+        
+        
+        
+
+        
+        
+    <script defer="defer" src="index_archivos/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;bdb993c6dde44e178aabd9555e75e4f4&quot;,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+<iframe style="display: none; width: 0px; height: 0px; border: medium; z-index: -1000; left: -1000px; top: -1000px;" name="googlefcPresent"></iframe><iframe name="__tcfapiLocator" src="index_archivos/a_004.htm" style="display: none; width: 0px; height: 0px; border: medium; z-index: -1000; left: -1000px; top: -1000px;"></iframe><iframe name="googlefcInactive" src="index_archivos/a_004.htm" style="display: none; width: 0px; height: 0px; border: medium; z-index: -1000; left: -1000px; top: -1000px;"></iframe><iframe name="googlefcLoaded" src="index_archivos/a_004.htm" style="display: none; width: 0px; height: 0px; border: medium; z-index: -1000; left: -1000px; top: -1000px;"></iframe><iframe src="index_archivos/syncframe.htm" width="0" height="0" frameborder="0" style="border-width: 0px; margin: 0px; display: none;" sandbox="allow-scripts allow-same-origin" aria-hidden="true" title="Criteo GUM iframe"></iframe><iframe src="index_archivos/aframe.htm" width="0" height="0" style="display: none;"></iframe></body></html>
